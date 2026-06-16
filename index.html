@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>CodeWithSaim2025 | Full Stack Developer</title>
+  <!-- Bootstrap 5 CSS + Icons + Font Awesome + AOS + Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FFFFFF;
+      color: #1e293b;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      transition: background-color 0.3s ease, color 0.2s ease;
+    }
+
+    /* DARK MODE STYLES - fully optimized for readability */
+    body.dark-mode {
+      background: #0a0a0a;
+      color: #eef2ff;
+    }
+
+    /* All text elements inherit proper contrast in dark mode */
+    body.dark-mode p,
+    body.dark-mode span,
+    body.dark-mode li,
+    body.dark-mode .lead,
+    body.dark-mode .small,
+    body.dark-mode .text-secondary,
+    body.dark-mode .text-muted,
+    body.dark-mode .testimonial-text,
+    body.dark-mode .service-card p,
+    body.dark-mode .project-card p,
+    body.dark-mode .counter-number + p {
+      color: #cbd5e1 !important;
+    }
+
+    body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, 
+    body.dark-mode h4, body.dark-mode h5, body.dark-mode h6,
+    body.dark-mode .navbar-brand, 
+    body.dark-mode .modal-title,
+    body.dark-mode .price-tag,
+    body.dark-mode .counter-number {
+      color: #ffffff !important;
+    }
+
+    body.dark-mode .navbar {
+      background: rgba(10, 10, 10, 0.98);
+      border-bottom-color: rgba(255,255,255,0.1);
+    }
+    body.dark-mode .nav-link {
+      color: #e2e8f0 !important;
+    }
+    body.dark-mode .nav-link:hover {
+      color: #ffffff !important;
+    }
+    
+    body.dark-mode .glass-card,
+    body.dark-mode .skill-card,
+    body.dark-mode .service-card,
+    body.dark-mode .project-card,
+    body.dark-mode .testimonial-card {
+      background: #111827;
+      border-color: rgba(255,255,255,0.08);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    body.dark-mode .glass-card:hover,
+    body.dark-mode .skill-card:hover,
+    body.dark-mode .service-card:hover,
+    body.dark-mode .project-card:hover,
+    body.dark-mode .testimonial-card:hover {
+      background: #1f2937;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+    
+    body.dark-mode .hero {
+      background: linear-gradient(135deg, #0a0a0a 0%, #0f172a 100%);
+    }
+    body.dark-mode .hero h1, 
+    body.dark-mode .hero h2,
+    body.dark-mode .hero .lead {
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .hero .lead {
+      color: #cbd5e1 !important;
+    }
+    
+    body.dark-mode .btn-outline-dark {
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+    body.dark-mode .btn-outline-dark:hover {
+      background: #ffffff;
+      color: #0f172a;
+    }
+    body.dark-mode .btn-accent {
+      background: #ffffff;
+      color: #0a0a0a;
+    }
+    body.dark-mode .btn-accent:hover {
+      background: #e2e8f0;
+      color: #000;
+    }
+    
+    body.dark-mode .price-tag {
+      background: #1e293b;
+      color: #facc15;
+    }
+    body.dark-mode .badge-custom {
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+    
+    body.dark-mode .form-control,
+    body.dark-mode .form-control:focus {
+      background-color: #1e293b;
+      border-color: #334155;
+      color: #f1f5f9;
+    }
+    body.dark-mode .form-control::placeholder {
+      color: #94a3b8;
+    }
+    
+    body.dark-mode .modal-content-premium {
+      background: #111827;
+    }
+    body.dark-mode .modal-header,
+    body.dark-mode .modal-footer {
+      border-color: #1e293b;
+    }
+    body.dark-mode .bg-light {
+      background: #1e293b !important;
+    }
+    body.dark-mode .progress {
+      background-color: #1e293b;
+    }
+    body.dark-mode .progress-bar span {
+      background: #334155;
+      color: #facc15;
+    }
+    body.dark-mode footer {
+      background: #0f0f0f !important;
+      border-top-color: #1e293b !important;
+    }
+    body.dark-mode footer a,
+    body.dark-mode footer p {
+      color: #94a3b8 !important;
+    }
+    body.dark-mode .hero-accent {
+      background: radial-gradient(circle, rgba(255,255,255,0.05), transparent 70%);
+    }
+    body.dark-mode #services, 
+    body.dark-mode #about, 
+    body.dark-mode #testimonials {
+      background: #0f172a !important;
+    }
+    body.dark-mode .contact-card,
+    body.dark-mode .glass-card p {
+      color: #cbd5e1;
+    }
+    body.dark-mode .whatsapp-float {
+      background: #25D366;
+      box-shadow: 0 10px 30px rgba(37,211,102,0.4);
+    }
+    body.dark-mode .stars i {
+      color: #facc15;
+    }
+    body.dark-mode .testimonial-card .testimonial-name {
+      color: #ffffff !important;
+    }
+    
+    /* Dark Mode Toggle Button */
+    .dark-mode-toggle {
+      background: transparent;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: #000;
+      margin-left: 1rem;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+    body.dark-mode .dark-mode-toggle {
+      color: #facc15;
+    }
+    .dark-mode-toggle:hover {
+      background: rgba(0,0,0,0.08);
+      transform: scale(1.05);
+    }
+    body.dark-mode .dark-mode-toggle:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* Base styles */
+    .glass-card, .skill-card, .service-card, .project-card, .contact-card, .testimonial-card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+    .glass-card:hover, .skill-card:hover, .service-card:hover, .project-card:hover, .testimonial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      background: #F8FAFC;
+    }
+    .btn-accent {
+      background: #000000;
+      border: none;
+      color: #FFFFFF;
+      font-weight: 600;
+      padding: 12px 32px;
+      border-radius: 40px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    .btn-accent:hover {
+      background: #1E293B;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+    .btn-outline-dark {
+      border-radius: 40px;
+      padding: 12px 32px;
+      font-weight: 600;
+      border: 1.5px solid #000000;
+      color: #000000;
+      background: transparent;
+      transition: all 0.3s;
+    }
+    .btn-outline-dark:hover {
+      background: #000000;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+    .navbar {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.5px;
+      color: #000000;
+    }
+    .nav-link {
+      font-weight: 500;
+      margin: 0 0.5rem;
+      color: #333333 !important;
+      font-size: 0.95rem;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 0 80px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+    }
+    .hero-accent {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0, 0, 0, 0.02), transparent 70%);
+      top: -20%;
+      right: -10%;
+      border-radius: 50%;
+      filter: blur(60px);
+      z-index: 0;
+    }
+    .progress {
+      background-color: #E2E8F0;
+      border-radius: 30px;
+      height: 10px;
+      overflow: visible;
+      position: relative;
+    }
+    .progress-bar {
+      background: #000000;
+      border-radius: 30px;
+      transition: width 1s ease-in-out;
+      position: relative;
+    }
+    .progress-bar span {
+      position: absolute;
+      right: -25px;
+      top: -20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #000000;
+      background: #F1F5F9;
+      padding: 2px 6px;
+      border-radius: 20px;
+      min-width: 40px;
+      text-align: center;
+    }
+    .skill-card { padding: 1.3rem; text-align: center; margin-bottom: 1rem; }
+    .skill-icon { font-size: 2.5rem; color: #000000; margin-bottom: 0.8rem; display: inline-block; transition: 0.3s; }
+    .skill-card:hover .skill-icon { transform: translateY(-5px); }
+    .counter-number { font-size: 2rem; font-weight: 700; color: #000000; line-height: 1.2; }
+    .project-img-wrapper {
+      height: 220px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #F1F5F9;
+      cursor: pointer;
+      position: relative;
+    }
+    .project-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .project-card:hover .project-img-wrapper img { transform: scale(1.05); }
+    .overlay-icon {
+      position: absolute;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 1.5rem;
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      transition: 0.3s;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .project-img-wrapper:hover .overlay-icon { opacity: 1; }
+    .video-btn-side {
+      background: #000000;
+      border: none;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.3s;
+    }
+    .video-btn-side:hover { background: #1E293B; transform: translateY(-2px); }
+    .project-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+    .modal-content-premium { background: #FFFFFF; border-radius: 28px; border: none; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15); }
+    .modal-img { width: 100%; max-height: 250px; object-fit: cover; border-radius: 20px; }
+    .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 20px; margin-bottom: 1rem; background: #000; }
+    .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 20px; border: none; }
+    .price-tag { background: #F1F5F9; padding: 8px 16px; border-radius: 40px; font-weight: 700; color: #000000; display: inline-block; }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: white;
+      box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+      z-index: 99;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+    .whatsapp-float:hover { transform: scale(1.08); background: #20b358; }
+    .form-control, .form-control:focus {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .badge-custom { background: #F1F5F9; color: #333333; padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 500; }
+    .service-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+    .testimonial-card { padding: 1.5rem; }
+    @media (max-width: 992px) { .hero h1 { font-size: 2.8rem; } .project-img-wrapper { height: 200px; } }
+    @media (max-width: 768px) { .project-img-wrapper { height: 180px; } .video-btn-side { padding: 5px 12px; font-size: 0.7rem; } }
+    @media (max-width: 576px) { .project-img-wrapper { height: 160px; } }
+  </style>
+</head>
+<body>
+
+<!-- Navbar with Dark Mode Toggle -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">CodeWithSaim2025</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <i class="fas fa-bars navbar-toggler-icon-custom"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+      </ul>
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Dark Mode">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <div class="hero-accent"></div>
+  <div class="container position-relative z-1">
+    <div class="row align-items-center">
+      <div class="col-lg-7" data-aos="fade-up" data-aos-duration="1000">
+        <h1 class="display-3 fw-bold" style="color: #000000;">CodeWithSaim2025</h1>
+        <h2 class="display-6 fw-semibold mt-2" id="typed-text" style="color: #1e293b;"></h2>
+        <p class="lead mt-4" style="color: #475569;">I build modern business websites, custom web applications, and e-commerce solutions that combine stunning design, powerful functionality, and seamless user experience to help businesses succeed online.</p>
+        <div class="mt-4 d-flex gap-3 flex-wrap">
+          <a href="#contact" class="btn btn-accent">Hire Me <i class="fas fa-arrow-right ms-2"></i></a>
+          <a href="#services" class="btn btn-outline-dark">View Services</a>
+        </div>
+      </div>
+      <div class="col-lg-5 mt-5 mt-lg-0 text-center" data-aos="zoom-in" data-aos-delay="200">
+        <div class="glass-card p-4">
+          <i class="fas fa-laptop-code fa-4x" style="color: #000000;"></i>
+          <h4 class="mt-3" style="color: #000000;">Full Stack Web Developer</h4>
+          <p class="small" style="color: #64748B;">130+ successful projects delivered</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-5" style="background: #F8FAFC;">
+  <div class="container">
+    <div class="text-center mb-4" data-aos="fade-up">
+      <h2 class="fw-bold">About Me</h2>
+      <div class="mx-auto mt-2" style="width:60px; height:2px; background: #000000;"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="glass-card p-4 h-100">
+          <h3 style="font-size: 1.5rem;">Who Am I <i class="fas fa-check-circle ms-2"></i></h3>
+          <p class="mt-3" style="font-size: 0.95rem;">I am Syed, a passionate Full Stack Web Developer and the founder of CodeWithSaim2025. I specialize in building modern business websites, custom web applications, and e-commerce solutions using HTML, CSS, JavaScript, Bootstrap, jQuery, PHP, and MySQL.<br><br>My focus is to create responsive, user-friendly, and high-performance websites that help businesses establish a strong online presence. I enjoy working on complete projects from frontend design to backend development and database management.<br><br>As a developer, I continuously learn new technologies to deliver professional, scalable, and reliable web solutions for clients worldwide.</p>
+          <div class="row text-center mt-4">
+            <div class="col-4"><span class="counter-number" id="projectsCount">130+</span><p class="fw-semibold" style="font-size: 0.85rem;">Projects Done</p></div>
+            <div class="col-4"><span class="counter-number" id="skillsCount">7</span><p class="fw-semibold" style="font-size: 0.85rem;">Technologies</p></div>
+            <div class="col-4"><span class="counter-number" id="expCount">1.5+</span><p class="fw-semibold" style="font-size: 0.85rem;">Years Exp.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="glass-card p-4 h-100">
+          <h3 style="font-size: 1.5rem;"><i class="fas fa-crown me-2"></i> Core Expertise</h3>
+          <ul class="list-unstyled mt-3">
+            <li class="mb-2"><i class="fas fa-code me-2"></i> Frontend: HTML5, CSS3, JavaScript, jQuery, Bootstrap 5</li>
+            <li class="mb-2"><i class="fas fa-database me-2"></i> Backend: PHP, MySQL</li>
+            <li class="mb-2"><i class="fas fa-chart-line me-2"></i> Full Stack Web Development</li>
+            <li class="mb-2"><i class="fas fa-cart-shopping me-2"></i> E-Commerce Solutions</li>
+            <li class="mb-2"><i class="fas fa-database me-2"></i> Database Design & Integration</li>
+            <li class="mb-2"><i class="fas fa-mobile-alt me-2"></i> Responsive & Mobile-First Design</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="py-5">
+  <div class="container">
+    <div class="text-center mb-4"><h2 class="fw-bold">Technical Mastery</h2><div class="mx-auto mt-2" style="width:60px; height:2px; background: #000000;"></div></div>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-3"><div class="skill-card"><i class="fab fa-html5 skill-icon"></i><h5>HTML5</h5><div class="progress mt-2"><div class="progress-bar" style="width:0%" data-skill="98"><span>98%</span></div></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="skill-card"><i class="fab fa-css3-alt skill-icon"></i><h5>CSS3</h5><div class="progress mt-2"><div class="progress-bar" style="width:0%" data-skill="96"><span>96%</span></div></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="skill-card"><i class="fab fa-js skill-icon"></i><h5>JavaScript</h5><div class="progress mt-2"><div class="progress-bar" style="width:0%" data-skill="93"><span>93%</span></div></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="skill-card"><i class="fab fa-bootstrap skill-icon"></i><h5>Bootstrap 5</h5><div class="progress mt-2"><div class="progress-bar" style="width:0%" data-skill="97"><span>97%</span></div></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="skill-card"><i class="fab fa-php skill-icon"></i><h5>PHP</h5><div class="progress mt-2"><div class="progress-bar" style="width:0%" data-skill="91"><span>91%</span></div></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="skill-card"><i class="fas fa-database skill-icon"></i><h5>MySQL</h5><div class="progress mt-2"><div class="progress-bar" style="width:0%" data-skill="89"><span>89%</span></div></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="skill-card"><i class="fab fa-js skill-icon"></i><h5>jQuery</h5><div class="progress mt-2"><div class="progress-bar" style="width:0%" data-skill="94"><span>94%</span></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Premium Services -->
+<section id="services" class="py-5" style="background: #F8FAFC;">
+  <div class="container">
+    <div class="text-center mb-4"><h2 class="fw-bold">Premium Services</h2><div class="mx-auto mt-2" style="width:60px; height:2px; background: #000000;"></div><p class="text-secondary">Fixed pricing based on requirements — no hidden fees</p></div>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-4"><div class="service-card glass-card p-3 text-center" data-service="business"><i class="fas fa-briefcase fa-2x service-icon"></i><h5>Business Website</h5><p class="small">Professional online presence</p><div class="price-tag mb-2">$150 - $800+</div><button class="btn btn-sm btn-accent mt-1 view-service">Explore & Pricing</button></div></div>
+      <div class="col-md-6 col-lg-4"><div class="service-card glass-card p-3 text-center" data-service="fullstack"><i class="fas fa-code-branch fa-2x service-icon"></i><h5>Full Stack Dev</h5><p class="small">End-to-end solutions</p><div class="price-tag mb-2">$250 - $1500+</div><button class="btn btn-sm btn-accent mt-1 view-service">Explore & Pricing</button></div></div>
+      <div class="col-md-6 col-lg-4"><div class="service-card glass-card p-3 text-center" data-service="webapp"><i class="fas fa-cogs fa-2x service-icon"></i><h5>Custom Web Apps</h5><p class="small">Tailor-made functionality</p><div class="price-tag mb-2">$400 - $3000+</div><button class="btn btn-sm btn-accent mt-1 view-service">Explore & Pricing</button></div></div>
+      <div class="col-md-6 col-lg-4"><div class="service-card glass-card p-3 text-center" data-service="php"><i class="fab fa-php fa-2x service-icon"></i><h5>PHP & MySQL</h5><p class="small">Secure DB systems</p><div class="price-tag mb-2">$150 - $1200+</div><button class="btn btn-sm btn-accent mt-1 view-service">Explore & Pricing</button></div></div>
+      <div class="col-md-6 col-lg-4"><div class="service-card glass-card p-3 text-center" data-service="portfolio"><i class="fas fa-user-tie fa-2x service-icon"></i><h5>Portfolio Pro</h5><p class="small">Modern design</p><div class="price-tag mb-2">$100 - $500+</div><button class="btn btn-sm btn-accent mt-1 view-service">Explore & Pricing</button></div></div>
+      <div class="col-md-6 col-lg-4"><div class="service-card glass-card p-3 text-center" data-service="responsive"><i class="fas fa-mobile-alt fa-2x service-icon"></i><h5>Responsive Design</h5><p class="small">Perfect on all devices</p><div class="price-tag mb-2">$50 - $300+</div><button class="btn btn-sm btn-accent mt-1 view-service">Explore & Pricing</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio -->
+<section id="portfolio" class="py-5">
+  <div class="container">
+    <div class="text-center mb-4"><h2 class="fw-bold">Featured Projects</h2><div class="mx-auto mt-2" style="width:60px; height:2px; background: #000000;"></div><p class="mt-2 text-secondary">⌘ Click on image to see details</p></div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-6 col-lg-5"><div class="project-card glass-card p-3"><div class="project-img-wrapper" data-bs-toggle="modal" data-bs-target="#projectModal1"><img src="https://cdn.corenexis.com/f/r7SxYKApUeF.png"><div class="overlay-icon"><i class="fas fa-expand"></i></div></div><div class="p-2"><h5>Advanced Task Manager Pro</h5><p class="small">Powerful task management with real-time sync.</p><div class="mb-2"><span class="badge badge-custom">PHP</span> <span class="badge badge-custom">jQuery</span> <span class="badge badge-custom">MySQL</span></div><div class="project-actions"><button class="btn btn-sm btn-outline-dark" data-bs-toggle="modal" data-bs-target="#projectModal1">Details</button></div></div></div></div>
+      <div class="col-md-6 col-lg-5"><div class="project-card glass-card p-3"><div class="project-img-wrapper" data-bs-toggle="modal" data-bs-target="#projectModal2"><img src="https://cdn.corenexis.com/f/ml8tYaI7aIB.png"><div class="overlay-icon"><i class="fas fa-expand"></i></div></div><div class="p-2"><h5>E-Commerce Store</h5><p class="small">Complete online store with cart & admin panel.</p><div class="mb-2"><span class="badge badge-custom">PHP</span> <span class="badge badge-custom">MySQL</span></div><div class="project-actions"><button class="btn btn-sm btn-outline-dark" data-bs-toggle="modal" data-bs-target="#projectModal2">Details</button></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" class="py-5" style="background: #F8FAFC;">
+  <div class="container"><div class="text-center mb-4"><h2 class="fw-bold">Client Testimonials</h2><div class="mx-auto mt-2" style="width:60px; height:2px; background: #000000;"></div></div>
+  <div class="row g-3">
+    <div class="col-md-6 col-lg-4"><div class="testimonial-card glass-card p-3"><div class="d-flex gap-3 mb-3"><img src="https://cdn.corenexis.com/f/qOn67PrZXFt.jpeg" style="width:50px; height:50px; border-radius:50%;"><div><h6 class="mb-0">Muhammad Ibrahim</h6><p class="text-secondary small">CEO, TechStart</p></div></div><p class="small">"Saim delivered an exceptional e-commerce platform. Attention to detail was brilliant!"</p><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div>
+    <div class="col-md-6 col-lg-4"><div class="testimonial-card glass-card p-3"><div class="d-flex gap-3 mb-3"><img src="https://cdn.corenexis.com/f/3qlbKWUhB8S.jpeg" style="width:50px; height:50px; border-radius:50%;"><div><h6 class="mb-0">Muhammad Ahmed Ali</h6><p class="text-secondary small">Product Manager</p></div></div><p class="small">"Working with Saim was a game-changer. Custom web application streamlined our workflow."</p><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div>
+    <div class="col-md-6 col-lg-4"><div class="testimonial-card glass-card p-3"><div class="d-flex gap-3 mb-3"><img src="https://cdn.corenexis.com/f/33uS3ziWqfb.jpeg" style="width:50px; height:50px; border-radius:50%;"><div><h6 class="mb-0">Uqba Shahid</h6><p class="text-secondary small">Founder</p></div></div><p class="small">"Stunning portfolio website! Outstanding technical skills and design sense."</p><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div>
+  </div></div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-5">
+  <div class="container"><div class="row g-4"><div class="col-lg-7 mx-auto"><div class="glass-card p-4"><h3 class="text-center"><i class="fas fa-paper-plane me-2"></i>Let's Work Together</h3><form id="contactForm"><div class="mb-3"><input type="text" id="contactName" class="form-control" placeholder="Full Name" required></div><div class="mb-3"><input type="email" id="contactEmail" class="form-control" placeholder="Email Address" required></div><div class="mb-3"><textarea id="contactMessage" rows="4" class="form-control" placeholder="Tell me about your project..."></textarea></div><button type="submit" class="btn btn-accent w-100">Send Message <i class="fas fa-paper-plane ms-2"></i></button></form><div class="mt-4 text-center"><i class="fas fa-envelope me-2"></i> codewithsaim2025@gmail.com | <i class="fab fa-whatsapp me-1 text-success"></i> +92 337 8034564</div><div class="mt-3"><a href="https://wa.me/923378034564?text=Hello%20Saim%2C%20I%20need%20a%20website" target="_blank" class="btn btn-success w-100" style="background:#25D366;"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a></div><div class="mt-4 text-center p-3" style="background:#F8FAFC; border-radius:20px;"><img src="https://cdn.corenexis.com/f/NYOpOa3I9tE.jpeg" width="90" class="rounded" alt="WhatsApp QR"></div></div></div></div></div>
+</section>
+
+<footer class="pt-4 pb-3 border-top mt-3 bg-white"><div class="container text-center"><div class="mb-2"><a href="https://github.com/CodeWithSaim2025" target="_blank" class="text-secondary fs-4"><i class="fab fa-github"></i></a></div><p class="small text-secondary">© 2025 CodeWithSaim2025. All Rights Reserved.</p></div></footer>
+<a href="https://wa.me/923378034564" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<!-- Modals (Project Details) -->
+<div class="modal fade" id="projectModal1" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content modal-content-premium"><div class="modal-header border-0"><h5>Advanced Task Manager Pro</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><img src="https://cdn.corenexis.com/f/cuxL2jakfZm.png" class="modal-img mb-3"><p><strong>Overview:</strong> Task management with drag & drop boards, real-time AJAX updates, project roles, deadline tracking.</p><p><strong>Tech:</strong> PHP, MySQL, jQuery, Bootstrap 5, Chart.js</p><p><strong>Features:</strong> Auth, task assignment, progress reports, file attachments.</p></div><div class="modal-footer border-0"><button class="btn btn-accent" data-bs-dismiss="modal">Close</button></div></div></div></div>
+<div class="modal fade" id="projectModal2" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content modal-content-premium"><div class="modal-header border-0"><h5>E-Commerce Store</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><img src="https://cdn.corenexis.com/f/ml8tYaI7aIB.png" class="modal-img mb-3"><p><strong>Overview:</strong> Full e-commerce: product filtering, shopping cart, wishlist, secure checkout, admin panel.</p><p><strong>Tech:</strong> PHP (Laravel), MySQL, Bootstrap, Stripe API</p><p><strong>Features:</strong> User profiles, order tracking, discount coupons, reviews.</p></div><div class="modal-footer border-0"><button class="btn btn-accent" data-bs-dismiss="modal">Close</button></div></div></div></div>
+
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+  // Typed effect
+  const roles = ["Full Stack Web Developer", "PHP & MySQL Expert", "E-Commerce Developer", "Business Website Expert"];
+  let idx=0,charIdx=0,current="",isDeleting=false;
+  function typeWriter(){
+    const full=roles[idx];
+    if(isDeleting) current=full.substring(0,charIdx--);
+    else current=full.substring(0,charIdx++);
+    document.getElementById("typed-text").innerHTML=current+'<span style="opacity:0.5;">|</span>';
+    if(!isDeleting && charIdx===full.length+1){ isDeleting=true; setTimeout(typeWriter,1400); return; }
+    if(isDeleting && charIdx===0){ isDeleting=false; idx=(idx+1)%roles.length; setTimeout(typeWriter,300); return; }
+    setTimeout(typeWriter, isDeleting?60:110);
+  }
+  setTimeout(typeWriter,300);
+  document.getElementById('projectsCount').innerText='130+';
+  document.getElementById('skillsCount').innerText='7';
+  document.getElementById('expCount').innerText='1.5+';
+  
+  const obs=new IntersectionObserver((e)=>{e.forEach(entry=>{if(entry.isIntersecting){$(entry.target).find('.progress-bar').each(function(){let p=$(this).data('skill');$(this).css('width',p+'%');$(this).find('span').text(p+'%');});obs.unobserve(entry.target);}});},{threshold:0.3});
+  obs.observe(document.getElementById('skills'));
+  
+  const serviceData={
+    business:{title:"Business Website Development",img:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=400&fit=crop",desc:"Premium business website designed to strengthen brand identity, showcase services, and create a professional online presence.",tech:"HTML5, CSS3, Bootstrap 5, JavaScript, PHP, MySQL",features:"Fully Responsive Design, Modern & Professional UI/UX, Dynamic Content Management, Contact & Inquiry System, SEO-Friendly Structure, Secure & Optimized Performance, Cross-Browser Compatibility, Scalable Architecture",priceStart:"$150",priceEnd:"$800",note:"Price depends on pages & custom animations."},
+    fullstack:{title:"Full Stack Web Development",img:"https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=800&h=400&fit=crop",desc:"Complete web solutions with frontend, backend, and database integration, built for performance, scalability, and business growth.",tech:"HTML5, CSS3, Bootstrap 5, JavaScript, PHP, MySQL",features:"Custom Web Application Development, Secure Authentication System, Admin Dashboard & Management Panel, Database Integration, Responsive Design, CRUD Operations, Performance Optimization, Scalable Architecture",priceStart:"$250",priceEnd:"$1500",note:"Cost varies based on complexity."},
+    webapp:{title:"Custom Web Application",img:"https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=400&fit=crop",desc:"Tailor-made web applications designed to automate business processes, improve efficiency, and deliver customized digital solutions.",tech:"HTML5, CSS3, Bootstrap 5, JavaScript, PHP, MySQL",features:"Custom Business Logic, Secure User Authentication, Admin Dashboard & Control Panel, Database Management, Dynamic Data Processing, Role-Based Access Control, Responsive Design, Scalable & Secure Architecture",priceStart:"$400",priceEnd:"$3000",note:"Based on features & user roles."},
+    php:{title:"PHP & MySQL Development",img:"https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=800&h=400&fit=crop",desc:"Robust and database-driven web solutions built with PHP and MySQL, ensuring security, performance, and scalability.",tech:"PHP, MySQL, HTML5, CSS3, JavaScript, Bootstrap 5",features:"Dynamic Website Development, Database Design & Integration, Secure Authentication System, CRUD Operations, Admin Panel Development, API & Third-Party Integration, Performance Optimization, Secure Data Management",priceStart:"$150",priceEnd:"$1200",note:"Customized depending on database structure."},
+    portfolio:{title:"Portfolio Website",img:"https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&h=400&fit=crop",desc:"Professional portfolio websites crafted to showcase skills, projects, achievements, and personal brand with a modern and engaging user experience.",tech:"HTML5, CSS3, Bootstrap 5, JavaScript, PHP, MySQL",features:"Modern & Premium Design, Fully Responsive Layout, Project Showcase Section, Skills & Experience Display, Contact Form Integration, Fast Loading Performance, SEO-Friendly Structure, Professional Personal Branding",priceStart:"$100",priceEnd:"$500",note:"Based on projects & custom design."},
+    responsive:{title:"Responsive Design Service",img:"https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=800&h=400&fit=crop",desc:"Modern and mobile-friendly website designs optimized to deliver a seamless user experience across all devices and screen sizes.",tech:"HTML5, CSS3, JavaScript, Bootstrap 5, Media Queries, Responsive Frameworks",features:"Mobile-First Design, Cross-Device Compatibility, Cross-Browser Support, Flexible Layout System, Optimized User Experience, Fast Loading Performance, Modern UI/UX Design, Tablet & Desktop Optimization",priceStart:"$50",priceEnd:"$300",note:"Depends on number of pages."}
+  };
+  $('.view-service').click(function(){
+    let key=$(this).closest('.service-card').data('service');
+    let d=serviceData[key];
+    if(d){
+      let modalHtml=`<div class="modal fade" id="dynamicServiceModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content modal-content-premium"><div class="modal-header border-0"><h5>${d.title}</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><img src="${d.img}" class="modal-img mb-3"><p><strong>📋 Description:</strong><br>${d.desc}</p><hr><p><strong>🛠️ Technologies:</strong><br>${d.tech}</p><hr><p><strong>✨ Features:</strong><br>${d.features}</p><hr><div class="bg-light p-3 rounded-3"><strong>💰 Pricing:</strong> ${d.priceStart} - ${d.priceEnd}<br><small>${d.note}</small><br><small class="text-muted">Contact me for custom quote.</small></div></div><div class="modal-footer border-0"><a href="#contact" class="btn btn-accent" data-bs-dismiss="modal">Request Quote →</a><button class="btn btn-outline-dark" data-bs-dismiss="modal">Close</button></div></div></div></div>`;
+      $('body').append(modalHtml);
+      let modal=new bootstrap.Modal(document.getElementById('dynamicServiceModal'));
+      modal.show();
+      $('#dynamicServiceModal').on('hidden.bs.modal',function(){$(this).remove();});
+      $('#dynamicServiceModal').on('click','a[href="#contact"]',function(e){e.preventDefault();$('#dynamicServiceModal').modal('hide');setTimeout(()=>{$('html,body').animate({scrollTop:$('#contact').offset().top-70},500);},200);});
+    }
+  });
+  
+  $('#contactForm').submit(function(e){
+    e.preventDefault();
+    let name=$('#contactName').val().trim(), email=$('#contactEmail').val().trim(), msg=$('#contactMessage').val().trim();
+    if(!name||!email){alert("⚠️ Name and email required.");return;}
+    let waMsg=`*New Project Inquiry*%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Email:* ${encodeURIComponent(email)}%0A*Details:* ${encodeURIComponent(msg||"Not specified")}%0A%0A📅 From CodeWithSaim2025`;
+    window.open(`https://wa.me/923378034564?text=${waMsg}`,'_blank');
+    alert("✅ Redirecting to WhatsApp. Send the message to complete inquiry!");
+    this.reset();
+  });
+  
+  $('a[href^="#"]').on('click',function(e){let h=this.hash;if(h&&$(h).length){e.preventDefault();$('html,body').animate({scrollTop:$(h).offset().top-70},500);}});
+  
+  // Dark Mode Toggle with localStorage & visible text fix
+  const darkToggle = document.getElementById('darkModeToggle');
+  const bodyEl = document.body;
+  const toggleIcon = darkToggle.querySelector('i');
+  if(localStorage.getItem('darkMode') === 'enabled') {
+    bodyEl.classList.add('dark-mode');
+    toggleIcon.classList.remove('fa-moon');
+    toggleIcon.classList.add('fa-sun');
+  }
+  darkToggle.addEventListener('click', () => {
+    bodyEl.classList.toggle('dark-mode');
+    if(bodyEl.classList.contains('dark-mode')) {
+      localStorage.setItem('darkMode', 'enabled');
+      toggleIcon.classList.remove('fa-moon');
+      toggleIcon.classList.add('fa-sun');
+    } else {
+      localStorage.setItem('darkMode', 'disabled');
+      toggleIcon.classList.remove('fa-sun');
+      toggleIcon.classList.add('fa-moon');
+    }
+  });
+  window.addEventListener('load',()=>AOS.refresh());
+</script>
+</body>
+</html>
